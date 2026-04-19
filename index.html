@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>好車網｜新竹二手車交易平台</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #1e3a5f;
+  --primary-light: #2d5282;
+  --accent: #f97316;
+  --accent-dark: #ea6c0a;
+  --bg: #f0f4f8;
+  --white: #ffffff;
+  --text: #1f2937;
+  --text-muted: #6b7280;
+  --border: #e5e7eb;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow: 0 4px 16px rgba(0,0,0,0.1);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.15);
+  --radius: 12px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Noto Sans TC', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+a { text-decoration: none; color: inherit; }
+
+/* ── NAV ── */
+nav {
+  background: var(--primary);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow);
+}
+.nav-logo {
+  color: white;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  cursor: pointer;
+}
+.nav-logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 8px; align-items: center; }
+.nav-links button {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.8);
+  font-size: 14px;
+  font-family: inherit;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+.nav-links button:hover, .nav-links button.active { background: rgba(255,255,255,0.15); color: white; }
+.nav-login {
+  background: var(--accent) !important;
+  color: white !important;
+  border-radius: 8px;
+  font-weight: 700 !important;
+}
+.nav-login:hover { background: var(--accent-dark) !important; }
+.hamburger { display: none; background: none; border: none; color: white; font-size: 22px; cursor: pointer; }
+
+/* ── VIEWS ── */
+.view { display: none; }
+.view.active { display: block; }
+
+/* ── HOME HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 60%, #1a6b8a 100%);
+  padding: 72px 24px 80px;
+  text-align: center;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  bottom: -40px;
+  left: -5%;
+  width: 110%;
+  height: 80px;
+  background: var(--bg);
+  border-radius: 50% 50% 0 0;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(249,115,22,0.2);
+  border: 1px solid rgba(249,115,22,0.4);
+  color: #fbd38d;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 14px;
+  letter-spacing: -0.5px;
+}
+.hero h1 span { color: var(--accent); }
+.hero p { font-size: 16px; color: rgba(255,255,255,0.75); margin-bottom: 36px; }
+.hero-search {
+  background: white;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  gap: 10px;
+  max-width: 680px;
+  margin: 0 auto;
+  box-shadow: var(--shadow-lg);
+}
+.hero-search select, .hero-search input {
+  flex: 1;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text);
+  outline: none;
+  background: var(--bg);
+}
+.hero-search select:focus, .hero-search input:focus { border-color: var(--primary); }
+.hero-search button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 24px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+.hero-search button:hover { background: var(--accent-dark); }
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 36px;
+}
+.hero-stat { text-align: center; }
+.hero-stat strong { display: block; font-size: 28px; font-weight: 900; color: var(--accent); }
+.hero-stat span { font-size: 13px; color: rgba(255,255,255,0.65); }
+
+/* ── SECTION ── */
+.section { padding: 56px 24px; max-width: 1160px; margin: 0 auto; }
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+.section-title { font-size: 22px; font-weight: 700; }
+.section-title span { color: var(--accent); }
+.section-link { color: var(--accent); font-size: 14px; cursor: pointer; font-weight: 500; }
+.section-link:hover { text-decoration: underline; }
+
+/* ── CAR GRID ── */
+.car-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 20px;
+}
+.car-card {
+  background: white;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+.car-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.car-img {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+  background: #e2e8f0;
+}
+.car-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.car-card:hover .car-img img { transform: scale(1.04); }
+.car-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: var(--accent);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+.car-badge.used { background: var(--primary); }
+.fav-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: white;
+  border: none;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s;
+}
+.fav-btn:hover { transform: scale(1.15); }
+.fav-btn.active { color: #ef4444; }
+.car-info { padding: 14px 16px 16px; }
+.car-name { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+.car-year { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+.car-specs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.car-spec {
+  background: var(--bg);
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.car-bottom { display: flex; justify-content: space-between; align-items: center; }
+.car-price { font-size: 20px; font-weight: 900; color: var(--accent); }
+.car-price small { font-size: 12px; font-weight: 500; color: var(--text-muted); }
+.car-mileage { font-size: 12px; color: var(--text-muted); }
+
+/* ── WHY US ── */
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+.why-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 28px 20px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+.why-icon { font-size: 36px; margin-bottom: 12px; }
+.why-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.why-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+/* ── LISTING VIEW ── */
+.listing-wrap {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 24px;
+}
+.filter-panel {
+  background: white;
+  border-radius: var(--radius);
+  padding: 20px;
+  height: fit-content;
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 76px;
+}
+.filter-title { font-size: 15px; font-weight: 700; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1.5px solid var(--border); }
+.filter-group { margin-bottom: 20px; }
+.filter-label { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; display: block; }
+.filter-select, .filter-input {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--text);
+  outline: none;
+  background: var(--bg);
+}
+.filter-select:focus, .filter-input:focus { border-color: var(--primary); }
+.price-range { display: flex; gap: 8px; align-items: center; }
+.price-range span { color: var(--text-muted); font-size: 12px; }
+.filter-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+  background: white;
+  color: var(--text-muted);
+}
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.chip.active { background: var(--accent); border-color: var(--accent); color: white; font-weight: 700; }
+.filter-btn {
+  width: 100%;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background 0.2s;
+}
+.filter-btn:hover { background: var(--primary-light); }
+.listing-main {}
+.listing-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.listing-count { font-size: 14px; color: var(--text-muted); }
+.listing-count strong { color: var(--text); font-weight: 700; }
+.listing-sort {
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-family: inherit;
+  background: white;
+  outline: none;
+}
+.search-bar-wrap {
+  background: white;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  margin-bottom: 16px;
+  gap: 8px;
+}
+.search-bar-wrap input {
+  flex: 1;
+  border: none;
+  padding: 11px 0;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  background: transparent;
+}
+.search-icon { color: var(--text-muted); font-size: 16px; }
+
+/* ── DETAIL VIEW ── */
+.detail-wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+.detail-back {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--text-muted);
+  cursor: pointer;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+.detail-back:hover { color: var(--primary); }
+.detail-grid { display: grid; grid-template-columns: 1fr 340px; gap: 24px; }
+.detail-imgs {
+  background: white;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.detail-main-img { width: 100%; height: 300px; object-fit: cover; }
+.detail-thumbs { display: flex; gap: 8px; padding: 12px; }
+.detail-thumb {
+  width: 72px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+  border: 2px solid transparent;
+}
+.detail-thumb:hover, .detail-thumb.active { opacity: 1; border-color: var(--accent); }
+.detail-info {
+  background: white;
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  height: fit-content;
+}
+.detail-title { font-size: 22px; font-weight: 900; margin-bottom: 4px; }
+.detail-sub { color: var(--text-muted); font-size: 14px; margin-bottom: 16px; }
+.detail-price { font-size: 32px; font-weight: 900; color: var(--accent); margin-bottom: 18px; }
+.detail-price small { font-size: 14px; color: var(--text-muted); font-weight: 500; }
+.detail-specs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+.spec-item { background: var(--bg); border-radius: 8px; padding: 10px 12px; }
+.spec-item dt { font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; margin-bottom: 2px; }
+.spec-item dd { font-size: 14px; font-weight: 700; }
+.detail-divider { height: 1px; background: var(--border); margin: 16px 0; }
+.seller-info { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.seller-avatar {
+  width: 44px;
+  height: 44px;
+  background: var(--primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.seller-name { font-size: 15px; font-weight: 700; }
+.seller-joined { font-size: 12px; color: var(--text-muted); }
+.btn-contact {
+  width: 100%;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 13px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: background 0.2s;
+}
+.btn-contact:hover { background: var(--accent-dark); }
+.btn-fav-detail {
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-fav-detail:hover { border-color: var(--accent); color: var(--accent); }
+.detail-desc { margin-top: 24px; background: white; border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-sm); }
+.detail-desc h3 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+.detail-desc p { font-size: 14px; color: var(--text-muted); line-height: 1.8; }
+.detail-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.detail-tag { background: rgba(30,58,95,0.08); color: var(--primary); border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; }
+
+/* ── MODAL ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: white;
+  border-radius: 16px;
+  padding: 28px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+}
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: var(--bg);
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal h2 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+.modal .modal-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
+.form-group { margin-bottom: 14px; }
+.form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.form-group input, .form-group textarea {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+  background: var(--bg);
+}
+.form-group input:focus, .form-group textarea:focus { border-color: var(--primary); }
+.form-group textarea { resize: vertical; min-height: 80px; }
+.modal-send {
+  width: 100%;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 4px;
+}
+.modal-send:hover { background: var(--accent-dark); }
+.modal-success { text-align: center; padding: 20px 0; }
+.modal-success .check { font-size: 48px; margin-bottom: 12px; }
+.modal-success h3 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+.modal-success p { font-size: 14px; color: var(--text-muted); }
+
+/* ── LOGIN MODAL ── */
+.login-tabs { display: flex; border-bottom: 1.5px solid var(--border); margin-bottom: 20px; }
+.login-tab {
+  flex: 1;
+  padding: 10px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  border-bottom: 2.5px solid transparent;
+  margin-bottom: -1.5px;
+  font-family: inherit;
+}
+.login-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--primary);
+  color: rgba(255,255,255,0.65);
+  text-align: center;
+  padding: 28px 24px;
+  font-size: 13px;
+  margin-top: 40px;
+}
+footer strong { color: white; }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  background: #1f2937;
+  color: white;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(80px);
+  opacity: 0;
+  transition: all 0.3s;
+  z-index: 300;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* ── ADMIN HINT ── */
+.admin-bar {
+  background: #fef3c7;
+  border-bottom: 1.5px solid #fde68a;
+  padding: 8px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #92400e;
+}
+.admin-bar strong { font-weight: 700; }
+.admin-bar button {
+  background: #f59e0b;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 14px;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  color: white;
+  font-weight: 700;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .nav-links button:not(.nav-login) { display: none; }
+  .hamburger { display: block; }
+  .hero-search { flex-direction: column; }
+  .hero-stats { gap: 20px; }
+  .hero-stat strong { font-size: 22px; }
+  .listing-wrap { grid-template-columns: 1fr; }
+  .filter-panel { position: static; display: none; }
+  .filter-panel.open { display: block; }
+  .detail-grid { grid-template-columns: 1fr; }
+  .detail-specs { grid-template-columns: 1fr 1fr; }
+  .modal { padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ADMIN BAR -->
+<div class="admin-bar" id="adminBar">
+  <span>🛠 <strong>賣家後台示範</strong>：本平台提供車輛上下架、圖片管理、詢問回覆功能</span>
+  <button onclick="showToast('後台管理系統（展示版本，實際功能開發中）')">進入後台</button>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="showView('home')">好<span>車</span>網</div>
+  <div class="nav-links">
+    <button onclick="showView('home')" id="nav-home" class="active">首頁</button>
+    <button onclick="showView('listing')" id="nav-listing">車輛列表</button>
+    <button onclick="openLoginModal()">會員登入</button>
+    <button class="nav-login" onclick="openLoginModal()">刊登車輛</button>
+  </div>
+  <button class="hamburger" onclick="showView('listing')">☰</button>
+</nav>
+
+<!-- ══ HOME VIEW ══ -->
+<div class="view active" id="view-home">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">🚗 新竹在地 · 值得信賴</div>
+    <h1>找到你心目中的<br><span>理想二手車</span></h1>
+    <p>嚴選車況 · 透明資訊 · 安心交易</p>
+    <div class="hero-search">
+      <select id="hero-brand">
+        <option value="">品牌不限</option>
+        <option>Toyota</option>
+        <option>Honda</option>
+        <option>Mazda</option>
+        <option>BMW</option>
+        <option>Nissan</option>
+        <option>Ford</option>
+        <option>Hyundai</option>
+        <option>Lexus</option>
+      </select>
+      <input type="text" placeholder="關鍵字：車型、年份…" id="hero-keyword">
+      <button onclick="doHeroSearch()">🔍 搜尋</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>312</strong><span>在售車輛</span></div>
+      <div class="hero-stat"><strong>1,240+</strong><span>成交案例</span></div>
+      <div class="hero-stat"><strong>4.9★</strong><span>買家評分</span></div>
+    </div>
+  </div>
+
+  <!-- FEATURED -->
+  <div class="section">
+    <div class="section-header">
+      <h2 class="section-title">精選車輛 <span>熱門推薦</span></h2>
+      <span class="section-link" onclick="showView('listing')">查看全部 →</span>
+    </div>
+    <div class="car-grid" id="home-grid"></div>
+  </div>
+
+  <!-- WHY US -->
+  <div style="background: white; padding: 8px 0;">
+    <div class="section">
+      <div class="section-header">
+        <h2 class="section-title">為何選擇 <span>好車網</span></h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon">🔍</div>
+          <h3>透明車況揭露</h3>
+          <p>里程、事故、保養紀錄完整公開，讓你買得安心</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">📱</div>
+          <h3>手機隨時看車</h3>
+          <p>響應式設計，手機、平板、電腦皆可流暢瀏覽</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">💬</div>
+          <h3>即時聯繫賣家</h3>
+          <p>直接留言詢問，24小時內回覆，快速媒合需求</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">❤️</div>
+          <h3>收藏心儀車輛</h3>
+          <p>一鍵收藏，隨時比較，輕鬆管理心中候選清單</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ LISTING VIEW ══ -->
+<div class="view" id="view-listing">
+  <div class="listing-wrap">
+    <!-- FILTER -->
+    <aside class="filter-panel" id="filterPanel">
+      <div class="filter-title">🔧 篩選條件</div>
+
+      <div class="filter-group">
+        <label class="filter-label">品牌</label>
+        <select class="filter-select" id="f-brand" onchange="applyFilters()">
+          <option value="">全部品牌</option>
+          <option>Toyota</option>
+          <option>Honda</option>
+          <option>Mazda</option>
+          <option>BMW</option>
+          <option>Nissan</option>
+          <option>Ford</option>
+          <option>Hyundai</option>
+          <option>Lexus</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">變速箱</label>
+        <div class="filter-chips">
+          <button class="chip active" onclick="toggleChip(this,'transmission','')">全部</button>
+          <button class="chip" onclick="toggleChip(this,'transmission','自動')">自動</button>
+          <button class="chip" onclick="toggleChip(this,'transmission','手動')">手動</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">燃料</label>
+        <div class="filter-chips">
+          <button class="chip active" onclick="toggleChip(this,'fuel','')">全部</button>
+          <button class="chip" onclick="toggleChip(this,'fuel','汽油')">汽油</button>
+          <button class="chip" onclick="toggleChip(this,'fuel','油電')">油電</button>
+          <button class="chip" onclick="toggleChip(this,'fuel','電動')">電動</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">價格範圍（萬）</label>
+        <div class="price-range">
+          <input class="filter-input" type="number" placeholder="最低" id="f-min" style="width:80px" oninput="applyFilters()">
+          <span>〜</span>
+          <input class="filter-input" type="number" placeholder="最高" id="f-max" style="width:80px" oninput="applyFilters()">
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">年份</label>
+        <select class="filter-select" id="f-year" onchange="applyFilters()">
+          <option value="">全部年份</option>
+          <option>2024</option>
+          <option>2023</option>
+          <option>2022</option>
+          <option>2021</option>
+          <option>2020</option>
+          <option>2019</option>
+          <option>2018以前</option>
+        </select>
+      </div>
+
+      <button class="filter-btn" onclick="resetFilters()">重設篩選</button>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="listing-main">
+      <div class="search-bar-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="搜尋品牌、車型、關鍵字…" id="listing-search" oninput="applyFilters()">
+      </div>
+      <div class="listing-header">
+        <span class="listing-count" id="listing-count">共 <strong>10</strong> 輛</span>
+        <select class="listing-sort" onchange="applySort(this.value)">
+          <option value="default">預設排序</option>
+          <option value="price-asc">價格低到高</option>
+          <option value="price-desc">價格高到低</option>
+          <option value="year-desc">年份新到舊</option>
+          <option value="mileage-asc">里程低到高</option>
+        </select>
+      </div>
+      <div class="car-grid" id="listing-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ DETAIL VIEW ══ -->
+<div class="view" id="view-detail">
+  <div class="detail-wrap">
+    <div class="detail-back" onclick="showView('listing')">← 返回列表</div>
+    <div class="detail-grid">
+      <div>
+        <div class="detail-imgs">
+          <img class="detail-main-img" id="detail-main-img" src="" alt="">
+          <div class="detail-thumbs" id="detail-thumbs"></div>
+        </div>
+        <div class="detail-desc">
+          <h3>車輛說明</h3>
+          <p id="detail-desc-text"></p>
+          <div class="detail-tags" id="detail-tags"></div>
+        </div>
+      </div>
+      <div>
+        <div class="detail-info">
+          <div class="car-badge used" id="detail-badge" style="display:inline-block;margin-bottom:10px;font-size:12px;padding:4px 10px;border-radius:6px;">二手車</div>
+          <div class="detail-title" id="detail-title"></div>
+          <div class="detail-sub" id="detail-sub"></div>
+          <div class="detail-price" id="detail-price"></div>
+          <dl class="detail-specs" id="detail-specs"></dl>
+          <div class="detail-divider"></div>
+          <div class="seller-info">
+            <div class="seller-avatar" id="seller-avatar"></div>
+            <div>
+              <div class="seller-name" id="seller-name"></div>
+              <div class="seller-joined" id="seller-joined"></div>
+            </div>
+          </div>
+          <button class="btn-contact" onclick="openContactModal()">📩 聯絡賣家</button>
+          <button class="btn-fav-detail" id="detail-fav-btn" onclick="toggleDetailFav()">🤍 加入收藏</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>好車網</strong> · 新竹二手車交易平台<br>
+  <span style="font-size:12px;margin-top:6px;display:block;">© 2026 好車網 · 此為展示用範本，由凱程數位工作室製作</span>
+</footer>
+
+<!-- CONTACT MODAL -->
+<div class="modal-overlay" id="contactModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('contactModal')">✕</button>
+    <div id="contact-form-wrap">
+      <h2>聯絡賣家</h2>
+      <p class="modal-sub" id="contact-car-name">詢問車輛資訊</p>
+      <div class="form-group">
+        <label>您的姓名</label>
+        <input type="text" placeholder="王小明">
+      </div>
+      <div class="form-group">
+        <label>聯絡電話</label>
+        <input type="tel" placeholder="09XX-XXX-XXX">
+      </div>
+      <div class="form-group">
+        <label>留言內容</label>
+        <textarea placeholder="您好，我對這台車有興趣，方便安排看車嗎？"></textarea>
+      </div>
+      <button class="modal-send" onclick="sendContact()">送出詢問</button>
+    </div>
+    <div class="modal-success" id="contact-success" style="display:none">
+      <div class="check">✅</div>
+      <h3>詢問已送出！</h3>
+      <p>賣家將在 24 小時內與您聯繫<br>請保持電話暢通</p>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+    <h2>會員登入</h2>
+    <p class="modal-sub">登入後可收藏車輛、聯絡賣家、刊登車輛</p>
+    <div class="login-tabs">
+      <button class="login-tab active">登入</button>
+      <button class="login-tab">註冊</button>
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" placeholder="your@email.com">
+    </div>
+    <div class="form-group">
+      <label>密碼</label>
+      <input type="password" placeholder="••••••••">
+    </div>
+    <button class="modal-send" onclick="closeModal('loginModal'); showToast('登入功能（展示版本）')">登入</button>
+    <p style="text-align:center;margin-top:14px;font-size:13px;color:var(--text-muted)">或使用社群帳號登入</p>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button onclick="showToast('LINE 登入（展示版本）')" style="flex:1;padding:10px;border:1.5px solid #06c755;border-radius:8px;background:white;color:#06c755;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit">LINE 登入</button>
+      <button onclick="showToast('Google 登入（展示版本）')" style="flex:1;padding:10px;border:1.5px solid #ea4335;border-radius:8px;background:white;color:#ea4335;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit">Google 登入</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATA ──
+const cars = [
+  {
+    id: 1,
+    brand: 'Toyota', model: 'Camry 2.5 Hybrid', year: 2021,
+    price: 980000, mileage: 38000, transmission: '自動', fuel: '油電',
+    color: '珍珠白', condition: '極優', location: '新竹市東區',
+    seller: '王先生', sellerJoined: '加入 2 年',
+    desc: '一手女用車，全程原廠保養，無事故、無泡水、無改裝。油電系統完好，電池效能正常。座椅皮革完整，內裝如新，附原廠保養紀錄本、備份鑰匙。誠意出售，可驗車。',
+    tags: ['一手車', '原廠保養', '無事故', '附保養紀錄'],
+    imgs: [
+      'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=700&q=80',
+      'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=200&q=60',
+      'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=200&q=60',
+    ]
+  },
+  {
+    id: 2,
+    brand: 'Mazda', model: 'CX-5 2.0', year: 2022,
+    price: 1050000, mileage: 22000, transmission: '自動', fuel: '汽油',
+    color: '魂動紅', condition: '極優', location: '新竹市北區',
+    seller: '陳小姐', sellerJoined: '加入 1 年',
+    desc: '公司車出售，專人保養，車況完美。BOSE音響、全車ACC主動車距控制、盲點偵測系統全配，原廠保固尚有效期。喜歡 Mazda 魂動美學的朋友不要錯過！',
+    tags: ['公司車', '全配', '原廠保固', 'ACC系統'],
+    imgs: [
+      'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=700&q=80',
+      'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=200&q=60',
+      'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=200&q=60',
+    ]
+  },
+  {
+    id: 3,
+    brand: 'Honda', model: 'CR-V 1.5T', year: 2020,
+    price: 820000, mileage: 55000, transmission: '自動', fuel: '汽油',
+    color: '晶鑽白', condition: '良好', location: '竹北市',
+    seller: '張先生', sellerJoined: '加入 3 年',
+    desc: '自用轎車，每年定期保養，外觀小刮痕（照片可見），機械狀況良好。適合家庭使用，空間寬敞，已更換新輪胎及剎車皮。',
+    tags: ['自用車', '空間寬敞', '已換輪胎'],
+    imgs: [
+      'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=700&q=80',
+      'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=200&q=60',
+    ]
+  },
+  {
+    id: 4,
+    brand: 'BMW', model: '3 Series 318i', year: 2019,
+    price: 1180000, mileage: 48000, transmission: '自動', fuel: '汽油',
+    color: '礦石灰', condition: '良好', location: '新竹市香山區',
+    seller: '李先生', sellerJoined: '加入 1.5 年',
+    desc: '德系豪華轎車，操控一流。全車原裝，未改裝。有小事故維修記錄（左後保桿），已完整修復，不影響行駛。附原廠保養手冊，歡迎預約試乘。',
+    tags: ['德系豪車', '原廠配置', '可試乘'],
+    imgs: [
+      'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=700&q=80',
+      'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=200&q=60',
+    ]
+  },
+  {
+    id: 5,
+    brand: 'Toyota', model: 'RAV4 2.0', year: 2023,
+    price: 1250000, mileage: 12000, transmission: '自動', fuel: '汽油',
+    color: '星光銀', condition: '近全新', location: '新竹市',
+    seller: '吳小姐', sellerJoined: '加入 6 個月',
+    desc: '近全新車況，因出國工作急售。全車無事故、無泡水，里程極低。TSS安全系統完整，8吋觸控螢幕，Apple CarPlay，倒車顯影。非誠勿擾。',
+    tags: ['急售', '近全新', '低里程', 'TSS安全'],
+    imgs: [
+      'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=700&q=80',
+      'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=200&q=60',
+    ]
+  },
+  {
+    id: 6,
+    brand: 'Nissan', model: 'Sentra 1.6', year: 2020,
+    price: 560000, mileage: 62000, transmission: '自動', fuel: '汽油',
+    color: '星空黑', condition: '一般', location: '竹東鎮',
+    seller: '黃先生', sellerJoined: '加入 4 年',
+    desc: '通勤代步良車，油耗省，維修方便。內裝乾淨，冷氣正常，無大問題。有輕微外觀刮傷，價格反映車況，誠意買家歡迎來看車。',
+    tags: ['省油', '代步車', '實用首選'],
+    imgs: [
+      'https://images.unsplash.com/photo-1553440569-bcc63803a83d?w=700&q=80',
+      'https://images.unsplash.com/photo-1553440569-bcc63803a83d?w=200&q=60',
+    ]
+  },
+  {
+    id: 7,
+    brand: 'Hyundai', model: 'Tucson 1.6T', year: 2022,
+    price: 890000, mileage: 31000, transmission: '自動', fuel: '汽油',
+    color: '礦石藍', condition: '極優', location: '新竹市東區',
+    seller: '林小姐', sellerJoined: '加入 2 年',
+    desc: '韓系品質，歐化設計，CP值極高。全景天窗、電動尾門、前後雷達、車道偏移警示全配。原廠三年保養已做滿，移民出售，急！',
+    tags: ['全景天窗', '電動尾門', '原廠保養', '急售'],
+    imgs: [
+      'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=700&q=80',
+      'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=200&q=60',
+    ]
+  },
+  {
+    id: 8,
+    brand: 'Lexus', model: 'IS 300h', year: 2020,
+    price: 1380000, mileage: 40000, transmission: '自動', fuel: '油電',
+    color: '琉璃黑', condition: '極優', location: '新竹市',
+    seller: '趙先生', sellerJoined: '加入 1 年',
+    desc: '日系豪華油電轎車，靜音性絕佳。駕駛模式切換（ECO/Normal/Sport），Mark Levinson音響，主動安全全配。全程代理商保養，可查保養記錄。',
+    tags: ['豪華油電', 'Mark Levinson', '全配', '代理商保養'],
+    imgs: [
+      'https://images.unsplash.com/photo-1547744173-68eab3e5e14e?w=700&q=80',
+      'https://images.unsplash.com/photo-1547744173-68eab3e5e14e?w=200&q=60',
+    ]
+  },
+  {
+    id: 9,
+    brand: 'Ford', model: 'Focus 1.5 EcoBoost', year: 2021,
+    price: 650000, mileage: 44000, transmission: '自動', fuel: '汽油',
+    color: '磁力灰', condition: '良好', location: '竹北市',
+    seller: '鄭先生', sellerJoined: '加入 2.5 年',
+    desc: '歐風掀背，操控靈活，都市代步最佳選擇。Co-Pilot360主動安全全套，SYNC3觸控系統，無線Apple CarPlay。車況良好，誠售。',
+    tags: ['歐風掀背', 'Co-Pilot360', 'SYNC3'],
+    imgs: [
+      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=700&q=80',
+      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=200&q=60',
+    ]
+  },
+  {
+    id: 10,
+    brand: 'Honda', model: 'Fit 1.5 e:HEV', year: 2023,
+    price: 730000, mileage: 8000, transmission: '自動', fuel: '油電',
+    color: '晶耀藍', condition: '近全新', location: '新竹市北區',
+    seller: '施小姐', sellerJoined: '加入 3 個月',
+    desc: '全新第四代油電版，低里程近全新車況。Honda SENSING安全系統，Honda Connect車聯網，室內空間超乎想像。因換購大車，忍痛割愛。',
+    tags: ['第四代', '低里程', 'Honda SENSING', '油電省油'],
+    imgs: [
+      'https://images.unsplash.com/photo-1617469767053-d3b523a0b982?w=700&q=80',
+      'https://images.unsplash.com/photo-1617469767053-d3b523a0b982?w=200&q=60',
+    ]
+  }
+];
+
+// ── STATE ──
+let favs = new Set();
+let filters = { transmission: '', fuel: '' };
+let currentCarId = null;
+let filteredCars = [...cars];
+
+// ── VIEWS ──
+function showView(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+  const nb = document.getElementById('nav-' + name);
+  if (nb) nb.classList.add('active');
+  window.scrollTo(0, 0);
+  if (name === 'listing') renderListingGrid(filteredCars);
+}
+
+// ── RENDER CARD ──
+function renderCard(car, clickFn) {
+  const isFav = favs.has(car.id);
+  const priceM = (car.price / 10000).toFixed(0);
+  return `
+    <div class="car-card" onclick="${clickFn}(${car.id})">
+      <div class="car-img">
+        <img src="${car.imgs[0]}" alt="${car.brand} ${car.model}" loading="lazy">
+        <span class="car-badge">${car.condition}</span>
+        <button class="fav-btn ${isFav ? 'active' : ''}" onclick="event.stopPropagation();toggleFav(${car.id},this)" title="收藏">
+          ${isFav ? '❤️' : '🤍'}
+        </button>
+      </div>
+      <div class="car-info">
+        <div class="car-name">${car.brand} ${car.model}</div>
+        <div class="car-year">${car.year} 年 · ${car.location}</div>
+        <div class="car-specs">
+          <span class="car-spec">${car.transmission}</span>
+          <span class="car-spec">${car.fuel}</span>
+          <span class="car-spec">${car.color}</span>
+        </div>
+        <div class="car-bottom">
+          <div class="car-price">NT$ ${priceM}萬<br><small>里程 ${(car.mileage/1000).toFixed(0)}k km</small></div>
+          <div class="car-mileage">📍 ${car.location}</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+// ── HOME GRID ──
+function renderHomeGrid() {
+  const grid = document.getElementById('home-grid');
+  grid.innerHTML = cars.slice(0, 6).map(c => renderCard(c, 'openDetail')).join('');
+}
+
+// ── LISTING GRID ──
+function renderListingGrid(list) {
+  const grid = document.getElementById('listing-grid');
+  document.getElementById('listing-count').innerHTML = `共 <strong>${list.length}</strong> 輛`;
+  if (list.length === 0) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--text-muted)"><div style="font-size:40px;margin-bottom:12px">🔍</div><div>沒有符合條件的車輛</div></div>';
+    return;
+  }
+  grid.innerHTML = list.map(c => renderCard(c, 'openDetail')).join('');
+}
+
+// ── DETAIL ──
+function openDetail(id) {
+  currentCarId = id;
+  const car = cars.find(c => c.id === id);
+  document.getElementById('detail-title').textContent = `${car.brand} ${car.model}`;
+  document.getElementById('detail-sub').textContent = `${car.year} 年 · ${car.location} · ${car.color}`;
+  document.getElementById('detail-price').innerHTML = `NT$ ${(car.price/10000).toFixed(0)}萬 <small>/ 可議價</small>`;
+  document.getElementById('detail-main-img').src = car.imgs[0];
+
+  const thumbs = document.getElementById('detail-thumbs');
+  thumbs.innerHTML = car.imgs.map((img, i) =>
+    `<img class="detail-thumb ${i===0?'active':''}" src="${img}" onclick="switchImg('${img}',this)" alt="">`
+  ).join('');
+
+  const specsData = [
+    ['年份', car.year + ' 年'], ['里程', (car.mileage/1000).toFixed(0) + 'k km'],
+    ['變速箱', car.transmission], ['燃料', car.fuel],
+    ['顏色', car.color], ['車況', car.condition]
+  ];
+  document.getElementById('detail-specs').innerHTML = specsData.map(([k,v]) =>
+    `<div class="spec-item"><dt>${k}</dt><dd>${v}</dd></div>`
+  ).join('');
+
+  document.getElementById('seller-avatar').textContent = car.seller[0];
+  document.getElementById('seller-name').textContent = car.seller;
+  document.getElementById('seller-joined').textContent = car.sellerJoined + '（已驗證賣家）';
+  document.getElementById('detail-desc-text').textContent = car.desc;
+  document.getElementById('detail-tags').innerHTML = car.tags.map(t =>
+    `<span class="detail-tag">${t}</span>`
+  ).join('');
+  document.getElementById('contact-car-name').textContent = `詢問：${car.brand} ${car.model} (${car.year})`;
+
+  const isFav = favs.has(id);
+  document.getElementById('detail-fav-btn').textContent = isFav ? '❤️ 已加入收藏' : '🤍 加入收藏';
+
+  showView('detail');
+}
+
+function switchImg(src, el) {
+  document.getElementById('detail-main-img').src = src.replace('w=200','w=700');
+  document.querySelectorAll('.detail-thumb').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ── FAVOURITES ──
+function toggleFav(id, btn) {
+  if (favs.has(id)) {
+    favs.delete(id);
+    btn.textContent = '🤍';
+    btn.classList.remove('active');
+    showToast('已從收藏中移除');
+  } else {
+    favs.add(id);
+    btn.textContent = '❤️';
+    btn.classList.add('active');
+    showToast('已加入收藏 ❤️');
+  }
+}
+
+function toggleDetailFav() {
+  const id = currentCarId;
+  const btn = document.getElementById('detail-fav-btn');
+  if (favs.has(id)) {
+    favs.delete(id);
+    btn.textContent = '🤍 加入收藏';
+    showToast('已從收藏中移除');
+  } else {
+    favs.add(id);
+    btn.textContent = '❤️ 已加入收藏';
+    showToast('已加入收藏 ❤️');
+  }
+}
+
+// ── FILTERS ──
+function toggleChip(el, key, val) {
+  el.closest('.filter-chips').querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  filters[key] = val;
+  applyFilters();
+}
+
+function applyFilters() {
+  const brand = document.getElementById('f-brand').value;
+  const minP = parseFloat(document.getElementById('f-min').value) * 10000 || 0;
+  const maxP = parseFloat(document.getElementById('f-max').value) * 10000 || Infinity;
+  const year = document.getElementById('f-year').value;
+  const kw = document.getElementById('listing-search').value.toLowerCase();
+
+  filteredCars = cars.filter(c => {
+    if (brand && c.brand !== brand) return false;
+    if (filters.transmission && c.transmission !== filters.transmission) return false;
+    if (filters.fuel && c.fuel !== filters.fuel) return false;
+    if (c.price < minP || c.price > maxP) return false;
+    if (year === '2018以前' && c.year >= 2018) return false;
+    else if (year && year !== '2018以前' && c.year !== parseInt(year)) return false;
+    if (kw && !(c.brand+c.model+c.desc).toLowerCase().includes(kw)) return false;
+    return true;
+  });
+  renderListingGrid(filteredCars);
+}
+
+function resetFilters() {
+  document.getElementById('f-brand').value = '';
+  document.getElementById('f-min').value = '';
+  document.getElementById('f-max').value = '';
+  document.getElementById('f-year').value = '';
+  document.getElementById('listing-search').value = '';
+  document.querySelectorAll('.filter-chips .chip').forEach((c,i) => {
+    c.classList.toggle('active', i === 0 || c.closest('.filter-chips') !== c.closest('.filter-chips').children[0].closest('.filter-chips') && i === 0);
+  });
+  document.querySelectorAll('.filter-chips .chip:first-child').forEach(c => c.classList.add('active'));
+  document.querySelectorAll('.filter-chips .chip:not(:first-child)').forEach(c => c.classList.remove('active'));
+  filters = { transmission: '', fuel: '' };
+  filteredCars = [...cars];
+  renderListingGrid(filteredCars);
+}
+
+function applySort(val) {
+  if (val === 'price-asc') filteredCars.sort((a,b) => a.price - b.price);
+  else if (val === 'price-desc') filteredCars.sort((a,b) => b.price - a.price);
+  else if (val === 'year-desc') filteredCars.sort((a,b) => b.year - a.year);
+  else if (val === 'mileage-asc') filteredCars.sort((a,b) => a.mileage - b.mileage);
+  else filteredCars = cars.filter(c => filteredCars.includes(c));
+  renderListingGrid(filteredCars);
+}
+
+// ── HERO SEARCH ──
+function doHeroSearch() {
+  const brand = document.getElementById('hero-brand').value;
+  const kw = document.getElementById('hero-keyword').value;
+  if (brand) document.getElementById('f-brand').value = brand;
+  if (kw) document.getElementById('listing-search').value = kw;
+  showView('listing');
+  applyFilters();
+}
+
+// ── MODALS ──
+function openContactModal() { document.getElementById('contactModal').classList.add('open'); }
+function openLoginModal() { document.getElementById('loginModal').classList.add('open'); }
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.getElementById('contact-form-wrap').style.display = '';
+  document.getElementById('contact-success').style.display = 'none';
+}
+function sendContact() {
+  document.getElementById('contact-form-wrap').style.display = 'none';
+  document.getElementById('contact-success').style.display = 'block';
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ── INIT ──
+renderHomeGrid();
+</script>
+</body>
+</html>
